@@ -10,7 +10,7 @@ namespace TransliterationAPI.Service.Entities
 {
     public sealed class Language : IEquatable<Language>
     {
-        static readonly IDictionary<string, Language> entries;
+        private static readonly IDictionary<string, Language> entries;
 
         public static Language Abkhaz => new("ab", nameof(Abkhaz), typeof(CyrillicTransliterator));
         public static Language Adyghe => new("ady", nameof(Adyghe), typeof(TranslitterationDotComTransliterator));
@@ -62,6 +62,19 @@ namespace TransliterationAPI.Service.Entities
         public static Language Ukrainian => new("uk", nameof(Ukrainian), typeof(CyrillicTransliterator));
         public static Language WesternArmenian => new("hyw", "Western Armenian", typeof(TranslitterationDotComTransliterator));
 
+        public string Code { get; }
+
+        public string Name { get; }
+
+        public string Transliterator => TransliteratorType.Name;
+
+        [JsonIgnore]
+        public Type TransliteratorType { get; }
+
+        [JsonIgnore]
+        public bool UsesExternalTransliterator
+            => typeof(IExternalTransliterator).IsAssignableFrom(TransliteratorType);
+
         static Language()
         {
             entries = new Dictionary<string, Language>();
@@ -78,19 +91,6 @@ namespace TransliterationAPI.Service.Entities
                 }
             }
         }
-
-        public string Code { get; }
-
-        public string Name { get; }
-
-        public string Transliterator => TransliteratorType.Name;
-
-        [JsonIgnore]
-        public Type TransliteratorType { get; }
-
-        [JsonIgnore]
-        public bool UsesExternalTransliterator
-            => typeof(IExternalTransliterator).IsAssignableFrom(TransliteratorType);
 
         private Language(string code, string name, Type transliteratorType)
         {

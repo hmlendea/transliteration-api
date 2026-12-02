@@ -6,6 +6,14 @@ namespace TransliterationAPI.API.Responses
     {
         public string Text { get; set; }
 
-        public override string ToString() => Text ?? string.Empty;
+        public override string ToString()
+        {
+            if (Text is null)
+            {
+                return string.Empty;
+            }
+
+            return Text;
+        }
     }
 }
