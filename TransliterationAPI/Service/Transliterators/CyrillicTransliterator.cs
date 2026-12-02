@@ -930,7 +930,7 @@ namespace TransliterationAPI.Service.Transliterators
                 { "'", "" },
             };
 
-            foreach (var characterTransliteration in bgnPcgnTransliterationTable)
+            foreach (KeyValuePair<string, string> characterTransliteration in bgnPcgnTransliterationTable)
             {
                 if (!alaLcTransliterationTable.ContainsKey(characterTransliteration.Key))
                 {
@@ -983,7 +983,7 @@ namespace TransliterationAPI.Service.Transliterators
                 }
             }
 
-            foreach (var characterTransliteration in alaLcTransliterationTable)
+            foreach (KeyValuePair<string, string> characterTransliteration in alaLcTransliterationTable)
             {
                 if (!chuvashTransliterationTable.ContainsKey(characterTransliteration.Key))
                 {
@@ -991,7 +991,7 @@ namespace TransliterationAPI.Service.Transliterators
                 }
             }
 
-            foreach (var characterTransliteration in iso9TransliterationTable)
+            foreach (KeyValuePair<string, string> characterTransliteration in iso9TransliterationTable)
             {
                 if (!abkhazianTransliterationTable.ContainsKey(characterTransliteration.Key))
                 {

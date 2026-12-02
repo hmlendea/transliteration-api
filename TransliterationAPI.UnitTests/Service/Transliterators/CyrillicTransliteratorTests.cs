@@ -26,7 +26,7 @@ namespace TransliterationAPI.UnitTests.Service.Transliterators
         [TestCase("Дарбанзаалак ауаҩы дшоуп ихы дақәиҭны. Ауаа зегь зинлеи патулеи еиҟароуп. Урҭ ирымоуп ахшыҩи аламыси, дара дарагь аешьеи аешьеи реиԥш еизыҟазароуп.", "Darbanzaalak auaòy dšoup ihy daķa̋iţny. Auaa zegʹ zinlei patulei eik̄aroup. Urţ irymoup ahšyòi alamysi, dara daragʹ aešʹei aešʹei reiṕš eizyk̄azaroup.")]
         [TestCase("Очамчыра", "Očamčyra")]
         [TestCase("Тҟәарчал", "Tk̄a̋arčal")]
-        public void GivvenATextInAbkhazianCyrillicScript_WhenTransliteratingIntoLatin_ThenTheCorrectTextIsReturned(
+        public void GivenATextInAbkhazianCyrillicScript_WhenTransliteratingIntoLatin_ThenTheCorrectTextIsReturned(
             string abkhazianText,
             string expectedTransliteratedText)
             => Assert.That(transliterator.Transliterate(abkhazianText, Language.Abkhaz), Is.EqualTo(expectedTransliteratedText));
@@ -144,7 +144,7 @@ namespace TransliterationAPI.UnitTests.Service.Transliterators
         [TestCase("Шаркаўшчына", "Šarkaŭščyna")]
         [TestCase("Шклоў", "Škloŭ")]
         [TestCase("Шчучын", "Ščučyn")]
-        public void GivvenATextInBelarussianCyrillicScript_WhenTransliteratingIntoLatin_ThenTheCorrectTextIsReturned(
+        public void GivenATextInBelarussianCyrillicScript_WhenTransliteratingIntoLatin_ThenTheCorrectTextIsReturned(
             string belarussianText,
             string expectedTransliteratedText)
             => Assert.That(transliterator.Transliterate(belarussianText, Language.Belarussian), Is.EqualTo(expectedTransliteratedText));

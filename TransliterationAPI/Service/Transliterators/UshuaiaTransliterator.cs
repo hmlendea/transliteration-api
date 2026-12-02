@@ -16,10 +16,10 @@ namespace TransliterationAPI.Service.Transliterators
         ILogger logger)
         : ExternalTransliterator(logger), IExternalTransliterator
     {
-        private static int SessionCookieExpiryMinutes => 5;
-
         private string sessionCookieValue;
         private DateTime cookieDate;
+
+        private static int SessionCookieExpiryMinutes => 5;
 
         protected override async Task<string> PerformTransliteration(string text, Language language)
         {
