@@ -16,6 +16,7 @@ The application is built with ASP.NET Core and targets .NET 10. It exposes an HT
 - [Usage](#usage)
 - [System Requirements](#system-requirements)
 - [Development](#development)
+- [GitHub Actions](#github-actions)
 - [Configuration](#configuration)
 - [Project Structure](#project-structure)
 - [API Reference](#api-reference)
@@ -156,13 +157,25 @@ dotnet test TransliterationAPI.ArchitectureTests/TransliterationAPI.Architecture
 
 ### Release
 
-```bash
-bash ./release.sh [[LATEST_RELEASE_VERSION_WITHOUT_V_PREFIX]]
-```
+Releases are published from GitHub with the GitHub Release workflow. Publishing a GitHub release triggers the workflow, which builds the release artefacts and attaches them to that release.
 
-The script downloads and executes an external release helper from `https://raw.githubusercontent.com/hmlendea/deployment-scripts/master/release/dotnet/10.sh`.
+To publish a release:
+
+1. Create and push an annotated tag following Semantic Versioning, such as `v1.2.3`.
+2. Publish a GitHub release for that tag.
+3. The `GitHub Release` workflow builds the artefacts and uploads them to the release.
+
+The workflow delegates the actual build to an external helper downloaded from `https://raw.githubusercontent.com/hmlendea/dotnet-release-scripts/refs/heads/master/dotnet/10.0.sh`.
 
 **Note:** Piping into `bash` is an intensely controversial topic. Please review any external scripts before running them in your environment!
+
+## ⚙️ GitHub Actions
+
+| Workflow | Purpose | What it does |
+|----------|---------|--------------|
+| [ .NET ](https://github.com/hmlendea/transliteration-api/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores, builds, and tests the solution on Ubuntu with .NET 10 for every push to and pull request against `master` |
+| [ Security Scan ](https://github.com/hmlendea/transliteration-api/blob/master/.github/workflows/security.yml) | Security analysis | Runs CodeQL analysis on every push to and pull request against `master`, and on a weekly schedule |
+| [ GitHub Release ](https://github.com/hmlendea/transliteration-api/blob/master/.github/workflows/github-release.yml) | Release automation | Builds the release artefacts and publishes them as release assets when a GitHub release is published |
 
 ## ⚙️ Configuration
 
