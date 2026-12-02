@@ -444,35 +444,16 @@ df -h /var/lib/transliteration-api/cache
 
 ### Release Script
 
+Releases are produced by the `GitHub Release` workflow (`.github/workflows/github-release.yml`) when a GitHub release is published. It determines the .NET version from `TransliterationAPI/TransliterationAPI.csproj`, builds the artefacts through the shared `dotnet-release-scripts` helper, and uploads them as release assets.
+
+To publish a release:
+
 ```bash
-# release.sh (in repo root)
-#!/bin/bash
-set -e
-
-VERSION=$1
-if [ -z "$VERSION" ]; then
-  echo "Usage: ./release.sh <version>"
-  exit 1
-fi
-
-# Update version
-sed -i "s/<Version>.*<\/Version>/<Version>$VERSION<\/Version>/" TransliterationAPI/TransliterationAPI.csproj
-
-# Build
-dotnet build TransliterationAPI.slnx -c Release
-
-# Test
-dotnet test TransliterationAPI.slnx -c Release --no-build
-
-# Publish
-dotnet publish TransliterationAPI/TransliterationAPI.csproj -c Release -r linux-x64 --self-contained true -o ./publish
-
-# Tag
-git add TransliterationAPI/TransliterationAPI.csproj
-git commit -m "chore: release v$VERSION"
+# Tag the release following Semantic Versioning
 git tag -a "v$VERSION" -m "Release v$VERSION"
+git push origin master --tags
 
-echo "Release v$VERSION ready. Push with: git push origin master --tags"
+# Then publish a GitHub release for the pushed tag
 ```
 
 ### GitHub Actions Release
@@ -480,29 +461,61 @@ echo "Release v$VERSION ready. Push with: git push origin master --tags"
 ```yaml
 # .github/workflows/github-release.yml
 name: GitHub Release
+
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [ published ]
+
+permissions:
+  contents: write
+
 jobs:
   release:
+    name: Build and publish
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
-      - name: Build
-        run: dotnet build TransliterationAPI.slnx -c Release
-      - name: Test
-        run: dotnet test TransliterationAPI.slnx -c Release --no-build
-      - name: Publish
-        run: dotnet publish TransliterationAPI/TransliterationAPI.csproj -c Release -r linux-x64 --self-contained true -o ./publish
-      - name: Create Release
-        uses: softprops/action-gh-release@v1
-        with:
-          files: ./publish/TransliterationAPI
-          generate_release_notes: true
+    - name: Check out the repository
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Determine the .NET version
+      id: dotnet
+      run: |
+        TARGET_FRAMEWORK="$(sed -n 's|.*<TargetFramework>\(.*\)</TargetFramework>.*|\1|p' TransliterationAPI/TransliterationAPI.csproj | head -n 1)"
+        DOTNET_VERSION="${TARGET_FRAMEWORK#net}"
+        echo "version=${DOTNET_VERSION}" >> "$GITHUB_OUTPUT"
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: ${{ steps.dotnet.outputs.version }}.x
+
+    - name: Extract the version from the GitHub tag
+      id: version
+      run: |
+        VERSION="${{ github.event.release.tag_name }}"
+        VERSION="${VERSION#v}"
+        echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+    - name: Normalise the origin remote URL
+      run: git remote set-url origin "https://github.com/${GITHUB_REPOSITORY}.git"
+
+    - name: Build the release artefacts
+      env:
+        DOTNET_VERSION: ${{ steps.dotnet.outputs.version }}
+        RELEASE_VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        RELEASE_SCRIPT_URL="https://raw.githubusercontent.com/hmlendea/dotnet-release-scripts/refs/heads/master/dotnet/${DOTNET_VERSION}.sh"
+        wget --quiet -O - "${RELEASE_SCRIPT_URL}" | bash /dev/stdin "${RELEASE_VERSION}"
+
+    - name: Publish the release assets
+      uses: softprops/action-gh-release@v2
+      with:
+        files: TransliterationAPI/bin/Release/transliteration-api_*
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 ## Monitoring & Observability

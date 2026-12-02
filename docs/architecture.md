@@ -364,8 +364,9 @@ dotnet test TransliterationAPI.IntegrationTests/TransliterationAPI.IntegrationTe
 
 ### Release
 ```bash
-bash ./release.sh <version>
-# Downloads and executes external release script
+git tag -a "v<version>" -m "Release v<version>"
+git push origin master --tags
+# Publishing a GitHub release triggers the GitHub Release workflow
 ```
 
 ### Filesystem Requirements
