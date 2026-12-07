@@ -40,7 +40,7 @@ namespace TransliterationAPI.Service.Transliterators
                 {'ヤ', "ya"}, {'ユ', "yu"}, {'ヨ', "yo"},
                 {'ラ', "ra"}, {'リ', "ri"}, {'ル', "ru"}, {'レ', "re"}, {'ロ', "ro"},
                 {'ワ', "wa"}, {'ヲ', "wo"}, {'ン', "n"},
-                {'ィ', "i"}, {'デ', "de"}, {'プ', "pu"}, {'グ', "gu"}, {'ズ', "zu"}, {'ジ', "ji"}, {'ガ', "ga"}, {'ベ', "be"}, {'ェ', "e"},
+                {'ィ', "i"}, {'デ', "de"}, {'プ', "pu"}, {'グ', "gu"}, {'ズ', "zu"}, {'ヅ', "zu"}, {'ジ', "ji"}, {'ガ', "ga"}, {'ベ', "be"}, {'ェ', "e"},
                 {'バ', "ba"}, {'ゲ', "ge"}, {'ド', "do"}, {'ゥ', "ū"}, {'ビ', "bi"}, {'ボ', "bo"}, {'ザ', "za"}, {'ざ', "za"},
                 {'・', " "}, {'ー', ""}, {'ブ', "bu"}, {'ヴ', "vu"}, {'ァ', "a"}, {'パ', "pa"}, {'ポ', "po"}, {'ピ', "pi"}, {'ォ', "o"},
                 {'ギ', "gi"}, {'ペ', "pe"}, {'ゼ', "ze"},
@@ -68,10 +68,16 @@ namespace TransliterationAPI.Service.Transliterators
                 { '浜', "hama" },   // Beach, as in 横浜 (Yokohama)
                 { '仙', "sen" },    // Hermit, wizard, as in 仙台 (Sendai)
                 { '台', "dai" },    // Stand, support, as in 仙台 (Sendai)
+                { '函', "hako" },   // Box, as in 函館 (Hakodate)
+                { '館', "date" },   // Building, hall, as in 函館 (Hakodate)
 
                 // Chinese
                 { '九', "kyū" },
                 { '寧', "nei" },
+                { '開', "kai" },    // As in 開封 (Kaifeng)
+                { '封', "fū" },     // As in 開封 (Kaifeng)
+                { '邯', "kan" },    // As in 邯鄲 (Handan)
+                { '鄲', "tan" },    // As in 邯鄲 (Handan)
                 { '歙', "shī" },
                 { '玉', "gyoku" }, // Or tama
                 { '西', "sei" },
@@ -169,6 +175,25 @@ namespace TransliterationAPI.Service.Transliterators
                 { '高', "taka" },
                 { '鳥', "tori" },
                 { '鹿', "ka" },
+                { '寿', "ju" },
+                { '光', "kō" },
+                { '丹', "tan" },
+                { '儀', "gi" },
+                { '徴', "chō" },
+                { '瑞', "zui" },
+                { '昌', "shō" },
+                { '泗', "shi" },
+                { '尚', "shō" },
+                { '瀋', "shin" },
+                { '陽', "yō" },
+                { '茂', "mo" },
+                { '越', "etsu" },
+                { '前', "zen" },
+                { '韶', "shō" },
+                { '太', "tai" },
+                { '原', "gen" },
+                { '保', "ho" },
+                { '定', "tei" },
 
                 { '県', "Todōfuken" },
             };
