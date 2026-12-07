@@ -68,6 +68,8 @@ namespace TransliterationAPI.Service.Transliterators
                 { '浜', "hama" },   // Beach, as in 横浜 (Yokohama)
                 { '仙', "sen" },    // Hermit, wizard, as in 仙台 (Sendai)
                 { '台', "dai" },    // Stand, support, as in 仙台 (Sendai)
+                { '函', "hako" },   // Box, as in 函館 (Hakodate)
+                { '館', "date" },   // Building, hall, as in 函館 (Hakodate)
 
                 // Chinese
                 { '九', "kyū" },
