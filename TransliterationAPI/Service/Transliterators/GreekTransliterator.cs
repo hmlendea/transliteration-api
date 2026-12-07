@@ -309,6 +309,8 @@ namespace TransliterationAPI.Service.Transliterators
                 { "ῖ", "ī" },
                 { "ϊ", "ï" },
                 { "ΐ", "ḯ" },
+                { "ἰ", "i" },
+                { "ἱ", "hi" },
                 { "ἴ", "í" },
                 { "ό", "ó" },
                 { "ὸ", "ò" },

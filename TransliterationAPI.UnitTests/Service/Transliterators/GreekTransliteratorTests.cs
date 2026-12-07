@@ -24,6 +24,7 @@ namespace TransliterationAPI.UnitTests.Service.Transliterators
         [TestCase("Ᾰθῆναι", "Athênai")]
         [TestCase("Ἀίγινα", "Aígina")]
         [TestCase("Ἀίγυπτος", "Aígyptos")]
+        [TestCase("Αἰγιαλός", "Aigialós")]
         [TestCase("Ἀκρόπολις τῶν Ἀθηνῶν", "Akrópolis tôn Athēnôn")]
         [TestCase("Ᾰκρόπολις", "Akrópolis")]
         [TestCase("Ἀλεξάνδρεια", "Alexándreia")]
