@@ -74,6 +74,10 @@ namespace TransliterationAPI.Service.Transliterators
                 // Chinese
                 { '九', "kyū" },
                 { '寧', "nei" },
+                { '開', "kai" },    // As in 開封 (Kaifeng)
+                { '封', "fū" },     // As in 開封 (Kaifeng)
+                { '邯', "kan" },    // As in 邯鄲 (Handan)
+                { '鄲', "tan" },    // As in 邯鄲 (Handan)
                 { '歙', "shī" },
                 { '玉', "gyoku" }, // Or tama
                 { '西', "sei" },
