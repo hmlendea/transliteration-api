@@ -215,7 +215,7 @@ The workflow requires `security-events: write` permission to upload SARIF result
 
 **Workflow steps:**
 1. Checkout repository
-2. Setup .NET 10.0
+2. Determine the .NET version from `TransliterationAPI/TransliterationAPI.csproj` and set up .NET
 3. Restore dependencies
 4. Check for vulnerable packages
 5. Initialize CodeQL for C#
