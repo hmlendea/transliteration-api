@@ -26,6 +26,12 @@ namespace TransliterationAPI.Service
             };
         }
 
+        public HttpRequestManager(HttpClient client, CookieContainer cookies)
+        {
+            this.client = client;
+            this.cookies = cookies;
+        }
+
         public async Task<string> Post(
             string url,
             IDictionary<string, string> formData)
